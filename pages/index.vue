@@ -111,15 +111,15 @@
         <!-- CTA Buttons -->
         <div class="flex flex-col sm:flex-row gap-6 justify-center mb-20 ">
           <button @click="scrollToSection('contact')" 
-                  class="group relative px-10 py-5 bg-gradient-to-r from-cyan-600 bg-blue-600 rounded-2xl font-bold text-lg hover:from-cyan-500 hover:to-blue-500 hover:-translate-y-1  transition-all duration-300 overflow-hidden">
+                  class="group relative px-10 py-5 bg-gradient-to-r from-cyan-600 bg-blue-600 rounded-2xl font-bold text-sm md:text-lg hover:from-cyan-500 hover:to-blue-500 hover:-translate-y-1  transition-all duration-300 overflow-hidden">
             <span class="relative z-10">Démarrer maintenant</span>
             <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-400 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
           </button>
           
           <button @click="scrollToSection('programme')" 
-                  class="group relative px-10 py-5 bg-transparent border-2 border-cyan-700/50 rounded-2xl font-bold text-lg hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 overflow-hidden">
-            <span class="relative z-10 flex items-center justify-center gap-3">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  class="group relative px-10 py-5 bg-transparent border-2 border-cyan-700/50 rounded-2xl font-bold text-sm md:text-lg hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 overflow-hidden">
+            <span class="relative z-10 flex items-center justify-center gap-3 ">
+              <svg class="w-6 h-6 " fill="none" stroke="currentColor" viewBox="0 0 24 24" >
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -427,7 +427,7 @@
             </div>
 
             <!-- Text -->
-            <p class="text-2xl lg:text-3xl text-white leading-relaxed mb-12 font-light">
+            <p class="text-sm lg:text-3xl text-white leading-relaxed mb-12 font-light">
               "{{ testimonials[activeTestimonial].text }}"
             </p>
 
@@ -439,11 +439,11 @@
                   <img 
                     :src="testimonials[activeTestimonial].image" 
                     :alt="testimonials[activeTestimonial].name"
-                    class="relative w-20 h-20 rounded-full border-2 border-cyan-400/50"
+                    class="relative w-20       h-20 rounded-full border-2 border-cyan-400/50"
                   />
                 </div>
                 <div>
-                  <h4 class="text-2xl font-bold">{{ testimonials[activeTestimonial].name }}</h4>
+                  <h4 class=" text-sm lg:text-2xl font-bold">{{ testimonials[activeTestimonial].name }}</h4>
                   <p class="text-cyan-300">{{ testimonials[activeTestimonial].role }}</p>
                   <p class="text-gray-400">{{ testimonials[activeTestimonial].company }}</p>
                 </div>
@@ -518,7 +518,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section id="contact" class="relative py-6 px-8 overflow-hidden">
+    <section id="contact" class="relative py-6 px-4 overflow-hidden">
       <!-- Background -->
       <!-- <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-purple-500/10"></div>
       <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-slate-900 to-transparent"></div> -->
@@ -558,11 +558,11 @@
   <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
 
     <!-- Includes -->
-    <div class="bg-slate-900/40 rounded-2xl p-8 border border-white/10 space-y-5">
+    <div class="bg-slate-900/40 rounded-2xl p-2 border border-white/10 space-y-5">
       <h3 class="text-xl font-bold text-white mb-4">Ce que tu obtiens :</h3>
 
       <div v-for="(item, index) in includes" :key="index" class="flex items-start gap-4">
-        <div class="flex-shrink-0 mt-1">
+        <div class="hidden lg:flex flex-shrink-0 mt-1">
           <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
           </svg>
@@ -586,7 +586,7 @@
       <div class="text-center lg:text-left">
         <button 
           @click="openCalendly"
-          class="group relative w-full lg:w-auto px-14 py-6 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-2xl font-bold text-xl  transition-all duration-300 overflow-hidden">
+          class="group relative w-full lg:w-auto px-14 py-6 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-2xl font-bold text-sm lg:text-xl  transition-all duration-300 overflow-hidden">
 
           <span class="relative z-10">Réserver mon appel →</span>
           <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-400 translate-x-[-100%]  transition-transform duration-700"></div>
@@ -809,7 +809,7 @@ const goToTestimonial = (index) => {
 
 // CTA Section
 const includes = [
-  "12 semaines d'accompagnement",
+  "semaines d'accompagnement",
   "6 sessions coaching 1:1",
   "Audit complet de votre profil",
   "Accès à la communauté privée",
