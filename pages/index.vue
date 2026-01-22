@@ -1,995 +1,902 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-900 text-white overflow-hidden relative">
+  <div class="bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900">
+  <div class="min-h-screen text-white overflow-hidden ">
 
+     <!-- NAVBAR -->
+    <nav class="container mx-auto px-6 py-6 flex items-center justify-between relative">
 
-<div class="fixed inset-0 pointer-events-none z-0">
+      <!-- LOGO -->
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-cyan-400 rounded-full"></div>
+        <span class="text-xl font-bold">PayFlow</span>
+      </div>
 
-  <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] 
-              bg-gradient-to-r from-purple-500/10 to-cyan-500/10 
-              rounded-full blur-3xl animate-pulse-slow"></div>
+      <!-- MENU DESKTOP -->
+      <ul class="hidden md:flex space-x-8 text-sm">
+        <li><a href="#" class="hover:text-cyan-400 transition">Home</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition">About Us</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition">Features</a></li>
+        <li><a href="#" class="hover:text-cyan-400 transition">Solutions</a></li>
+      </ul>
 
-  <div class="absolute bottom-1/3 right-1/3 w-[500px] h-[500px] 
-              bg-gradient-to-r from-blue-500/5 to-emerald-500/5 
-              rounded-full blur-3xl animate-pulse-slow-delayed"></div>
+      <!-- HAMBURGER MOBILE -->
+      <button
+        @click="menuOpen = !menuOpen"
+        class="md:hidden flex flex-col space-y-1 z-50"
+      >
+        <span
+          class="w-6 h-0.5 bg-white transition"
+          :class="menuOpen && 'rotate-45 translate-y-1.5'"
+        ></span>
+        <span
+          class="w-6 h-0.5 bg-white transition"
+          :class="menuOpen && 'opacity-0'"
+        ></span>
+        <span
+          class="w-6 h-0.5 bg-white transition"
+          :class="menuOpen && '-rotate-45 -translate-y-1.5'"
+        ></span>
+      </button>
 
-  <!-- Subtle grid overlay -->
-  <div class="absolute inset-0 opacity-5"
-       style="background-image: 
-       linear-gradient(to right, #ffffff 1px, transparent 1px), 
-       linear-gradient(to bottom, #ffffff 1px, transparent 1px); 
-       background-size: 50px 50px;">
-  </div>
+      <!-- MENU MOBILE -->
+      <div
+        v-show="menuOpen"
+        class="fixed inset-0 bg-[#020617] flex flex-col items-center justify-center space-y-10 text-lg md:hidden z-40"
+      >
+        <a @click="closeMenu" href="#" class="hover:text-cyan-400">Home</a>
+        <a @click="closeMenu" href="#" class="hover:text-cyan-400">About Us</a>
+        <a @click="closeMenu" href="#" class="hover:text-cyan-400">Features</a>
+        <a @click="closeMenu" href="#" class="hover:text-cyan-400">Solutions</a>
+      </div>
 
-  <!-- Floating particles -->
-  <div
-    v-for="i in 20"
-    :key="i"
-    :style="{
-      left: Math.random() * 100 + '%',
-      top: Math.random() * 100 + '%',
-      animationDelay: Math.random() * 5 + 's'
-    }"
-    class="absolute w-[1px] h-[1px] bg-white/30 rounded-full animate-float"
-  ></div>
+    </nav>
 
-</div>
-
-    <!-- Navigation -->
-<nav class="flex justify-between items-center px-6 lg:px-16 py-6 relative z-20">
-
-  <!-- Logo -->
-  <div class="text-2xl font-bold tracking-tight">
-    <span class="text-cyan-400">Linked</span><span class="text-white">Influence</span>
-  </div>
-
-  <!-- Desktop Menu -->
-  <div class="hidden md:flex gap-10 items-center">
-    <a href="#hero" class="nav-link">Accueil</a>
-    <a href="#programme" class="nav-link">Programme</a>
-    <a href="#resultats" class="nav-link">Résultats</a>
-    <a href="#temoignages" class="nav-link">Témoignages</a>
-    <a href="#contact" class="nav-link">Contact</a>
-
-    <button 
-      @click="scrollToSection('contact')" 
-      class="px-6 py-3 border border-cyan-700/50 rounded-xl hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 group relative overflow-hidden">
-      <span class="relative z-10">Réserver un appel</span>
-      <div class="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-cyan-500/10 to-cyan-500/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
-    </button>
-  </div>
-
-  <!-- Hamburger Button (Mobile) -->
-  <button 
-    @click="isOpen = !isOpen"
-    class="md:hidden flex flex-col gap-1.5 z-30">
-
-    <span class="w-7 h-0.5 bg-white"></span>
-    <span class="w-7 h-0.5 bg-white"></span>
-    <span class="w-7 h-0.5 bg-white"></span>
-  </button>
-
-  <!-- Mobile Menu -->
-  <div 
-    v-show="isOpen"
-    class="absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-xl border-t border-cyan-500/20 flex flex-col items-center gap-6 py-10 md:hidden">
-
-    <a @click="isOpen = false" href="#hero" class="mobile-link">Accueil</a>
-    <a @click="isOpen = false" href="#programme" class="mobile-link">Programme</a>
-    <a @click="isOpen = false" href="#resultats" class="mobile-link">Résultats</a>
-    <a @click="isOpen = false" href="#temoignages" class="mobile-link">Témoignages</a>
-    <a @click="isOpen = false" href="#contact" class="mobile-link">Contact</a>
-
-    <button 
-      @click="scrollToSection('contact'); isOpen = false"
-      class="mt-4 px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-2xl font-bold text-lg hover:shadow-[0_20px_40px_rgba(34,211,238,0.5)] transition-all duration-300">
-      Réserver un appel
-    </button>
-  </div>
-
-</nav>
-
-
-    <!-- Hero Section -->
-    <section id="hero" class="relative px-8 py-10 lg:py-10 max-w-7xl mx-auto text-center  ">
-      <div class="relative z-10">
-        <!-- Badge -->
-   
-
-        <!-- Main Headline -->
-       <h1 class="text-3xl sm:text-4xl lg:text-8xl font-black leading-tight mb-8 text-center">
-          <span class="text-transparent text-white ">Dominez LinkedIn</span>
-          <br class="hidden lg:block" />
-          <span class=""> comme un CEO</span>
-        </h1>
-
-        <!-- Subheadline -->
-        <p class="text-xl lg:text-2xl text-gray-300 leading-relaxed mb-12 max-w-4xl mx-auto font-light">
-          Programme d'accompagnement premium pour entrepreneurs et leaders qui veulent transformer leur LinkedIn 
-          en <span class="text-cyan-300 font-semibold">machine à opportunités</span> et générer des clients qualifiés.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-6 justify-center mb-20 ">
-          <button @click="scrollToSection('contact')" 
-                  class="group relative px-10 py-5 bg-gradient-to-r from-cyan-600 bg-blue-600 rounded-2xl font-bold text-sm md:text-lg hover:from-cyan-500 hover:to-blue-500 hover:-translate-y-1  transition-all duration-300 overflow-hidden">
-            <span class="relative z-10">Démarrer maintenant</span>
-            <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-400 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-          </button>
+    <main class="container mx-auto px-6 py-16 relative">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <div class="hero-reveal flex items-center space-x-2 text-sm text-gray-400">
+            <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+            <span>100% SECURE PAYMENT METHOD</span>
+          </div>
           
-          <button @click="scrollToSection('programme')" 
-                  class="group relative px-10 py-5 bg-transparent border-2 border-cyan-700/50 rounded-2xl font-bold text-sm md:text-lg hover:border-cyan-400 hover:bg-cyan-500/10 transition-all duration-300 overflow-hidden">
-            <span class="relative z-10 flex items-center justify-center gap-3 ">
-              <svg class="w-6 h-6 " fill="none" stroke="currentColor" viewBox="0 0 24 24" >
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-              Découvrir le programme
+          <h1 class="hero-title text-5xl md:text-6xl font-bold leading-tight">
+            <span class="block overflow-hidden">
+              <span class="inline-block">The Next</span>
             </span>
-          </button>
-        </div>
-
-        <!-- Trust Indicators -->
-        <div class="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 px-8 py-8 bg-slate-900 border border-slate-700/50 rounded-2xl backdrop-blur-md max-w-5xl mx-auto">
-          <div class="flex flex-col items-center">
-            <div class="text-cyan-300 text-2xl font-bold mb-1">97%</div>
-            <div class="text-sm text-gray-400">Taux de satisfaction</div>
-          </div>
+            <span class="block overflow-hidden">
+              <span class="inline-block text-cyan-400">Generation</span>
+            </span>
+            <span class="block overflow-hidden">
+              <span class="inline-block">Payment Method.</span>
+            </span>
+          </h1>
           
-          <div class="hidden lg:block w-px h-12 bg-gradient-to-b from-transparent via-slate-600 to-transparent"></div>
-          
-          <div class="flex flex-col lg:flex-row items-center">
-            <div class="flex -space-x-3">
-              <div v-for="i in 5" :key="i" 
-                   :style="`background-image: url('https://i.pravatar.cc/150?img=${i+30}')`"
-                   class="w-12 h-12 rounded-full border-2 border-slate-800 bg-cover bg-center"></div>
-            </div>
-            <div class="ml-4">
-              <div class="text-lg font-semibold">50+ clients accompagnés</div>
-              <div class="text-sm text-gray-400">en 2024</div>
-            </div>
-          </div>
-          
-          <div class="hidden lg:block w-px h-12 bg-gradient-to-b from-transparent via-slate-600 to-transparent"></div>
-          
-          <div class="flex flex-col items-center">
-            <div class="flex text-yellow-400 mb-1">
-              <svg v-for="i in 5" :key="i" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-            </div>
-            <div class="text-sm text-gray-400">Note moyenne 4.9/5</div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Programme Section -->
-    <section id="programme" class="relative py-6 px-8 overflow-hidden ">
-      <!-- Background Shape -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-6xl h-[800px] bg-gradient-to-r from-cyan-500/5 via-transparent to-blue-500/5 blur-3xl"></div>
-      
-      <div class="relative max-w-7xl mx-auto">
-        <!-- Section Header -->
-      <div> <p class="text-4xl mx-auto text-center mb-14 font-semibold">Programme de le formation </p></div>
-
-        <!-- Programme Cards -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <!-- Module 1 -->
-          <div class="group relative bg-slate-900 border border-slate-700/50 rounded-3xl p-8 hover:border-cyan-500/50 hover:scale-[1.02] transition-all duration-500 overflow-hidden cursor-pointer"
-              >
-            <div class="absolute top-0 right-0 w-40 h-40 bg-cyan-500/10 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
-            <div class="relative">
-              <div class="w-16 h-16  bg-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
-                <span class="text-2xl font-bold">01</span>
-              </div>
-              <h3 class="text-2xl font-bold mb-4">Fondations solides</h3>
-              <p class="text-gray-400 mb-6">Optimisation complète de votre profil pour convertir les visiteurs en opportunités.</p>
-              <ul class="space-y-3">
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Audit de profil détaillé
-                </li>
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Positionnement d'expert
-                </li>
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Copywriting stratégique
-                </li>
-              </ul>
-            </div>
-            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-          </div>
-
-          <!-- Module 2 -->
-          <div class="group relative bg-slate-900 border border-slate-700/50 rounded-3xl p-8 hover:border-cyan-500/50 hover:scale-[1.02] transition-all duration-500 overflow-hidden cursor-pointer"
-               @mouseenter="showModuleDetails(2)">
-            <div class="absolute top-0 right-0 w-40 h-40 bg-blue-500/10 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
-            <div class="relative">
-              <div class="w-16 h-16  bg-blue-600 rounded-2xl flex items-center justify-center mb-6  transition-transform duration-300">
-                <span class="text-2xl font-bold">02</span>
-              </div>
-              <h3 class="text-2xl font-bold mb-4">Content stratégique</h3>
-              <p class="text-gray-400 mb-6">Développez une présence qui attire naturellement votre audience idéale.</p>
-              <ul class="space-y-3">
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Calendrier éditorial avancé
-                </li>
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Formats gagnants
-                </li>
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Storytelling d'impact
-                </li>
-              </ul>
-            </div>
-            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 to-purple-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-          </div>
-
-          <!-- Module 3 -->
-          <div class="group relative bg-slate-900 border border-slate-700/50 rounded-3xl p-8 hover:border-cyan-500/50 hover:scale-[1.02] transition-all duration-500 overflow-hidden cursor-pointer"
-               @mouseenter="showModuleDetails(3)">
-            <div class="absolute top-0 right-0 w-40 h-40 bg-purple-500/10 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
-            <div class="relative">
-              <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform duration-300">
-                <span class="text-2xl font-bold">03</span>
-              </div>
-              <h3 class="text-2xl font-bold mb-4">Génération clients</h3>
-              <p class="text-gray-400 mb-6">Transformez votre réseau en pipeline de prospects qualifiés.</p>
-              <ul class="space-y-3">
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Stratégie networking
-                </li>
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Messaging qui convertit
-                </li>
-                <li class="flex items-center gap-3 text-gray-300">
-                  <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                  </svg>
-                  Automatisation intelligente
-                </li>
-              </ul>
-            </div>
-            <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-pink-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-          </div>
-        </div>
-
-        <!-- Module Details -->
-     
-      </div>
-    </section>
-
-    <!-- Résultats Section -->
-    <section id="resultats" class="relative py-6 px-8 ">
-      <div class="max-w-7xl mx-auto">
-        <!-- Section Header -->
-        <div class="text-center mb-20">
-    
-          <p class="text-4xl mx-auto text-center mb-14 mt-10 font-semibold">
-            Ce que nos élèves accomplissent en 90 jours
+          <p class="hero-reveal text-gray-400 text-lg max-w-md">
+            Our secure payment method makes shopping effortlessly. We made contactless, easy & fast under security.
           </p>
-        </div>
 
-        <!-- Stats Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
-          <!-- Stat 1 -->
-          <div class="group relative bg-slate-900 border-slate-700/50 rounded-3xl p-8 hover:border-blue-500  transition-all duration-500">
-            <div class="text-5xl font-bold text-cyan-400 mb-4">+300%</div>
-            <div class="text-xl font-semibold mb-3">Visibilité augmentée</div>
-            <div class="text-gray-400">Augmentation moyenne des vues de profil</div>
-          </div>
-
-          <!-- Stat 2 -->
-          <div class="group relative bg-slate-900 border border-slate-700/50 rounded-3xl p-8 hover:border-blue-500 transition-all duration-500">
-            <div class="text-5xl font-bold text-cyan-400 mb-4">+15</div>
-            <div class="text-xl font-semibold mb-3">Opportunités mensuelles</div>
-            <div class="text-gray-400">Nouvelles opportunités business par mois</div>
-          </div>
-
-          <!-- Stat 3 -->
-          <div class="group relative bg-slate-900 border border-slate-700/50 rounded-3xl p-8 hover:border-blue-500  transition-all duration-500">
-            <div class="text-5xl font-bold text-blue-400 mb-4">4.9/5</div>
-            <div class="text-xl font-semibold mb-3">Satisfaction client</div>
-            <div class="text-gray-400">Note moyenne sur l'accompagnement</div>
-          </div>
-
-          <!-- Stat 4 -->
-          <div class="group relative bg-slate-900 border border-slate-700/50 rounded-3xl p-8 hover:border-blue-500  transition-all duration-500">
-            <div class="text-5xl font-bold text-purple-400 mb-4">12 sem.</div>
-            <div class="text-xl font-semibold mb-3">Transformation complète</div>
-            <div class="text-gray-400">De l'anonymat à l'expert reconnu</div>
+          <div class="hero-reveal">
+            <button class="bg-cyan-400 text-[#001C64] px-8 py-3 rounded-lg font-bold hover:scale-105 transition-transform">
+              Get Started
+            </button>
           </div>
         </div>
 
-        <!-- Client Results -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <!-- Before/After -->
-          <div class="relative">
-            <div class="text-3xl font-bold mb-8">Avant / Après</div>
-            <div class="space-y-6">
-              <div class="flex items-start gap-4 group cursor-pointer"
-                   v-for="(result, index) in beforeAfterResults" 
-                   :key="index"
-                   @mouseenter="activeResult = index">
-                <div :class="`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${result.iconBg}`">
-                  <svg class="w-6 h-6" :class="result.iconColor" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" :d="result.iconPath"/>
-                  </svg>
-                </div>
-                <div class="flex-1">
-                  <div class="flex justify-between items-center mb-2">
-                    <div class="font-semibold text-lg">{{ result.title }}</div>
-                    <div class="text-cyan-400 font-bold">{{ result.after }}</div>
-                  </div>
-                  <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div :class="`h-full rounded-full transition-all duration-700 ${result.gradient} transform ${activeResult === index ? 'scale-x-100' : 'scale-x-0'} origin-left`" 
-                         :style="{width: result.percentage}"></div>
-                  </div>
-                  <div class="flex justify-between text-sm text-gray-400 mt-1">
-                    <span>Avant: {{ result.before }}</span>
-                    <span>Après: {{ result.after }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        
-          <div class="relative">
-            <div class="relative h-[400px]  rounded-3xl p-8 ">
-            
-            <img src="@/public/images/groupimg.jpg" class="rounded-3xl"/>
-              
-            </div>
-          </div>
-
-         
+        <div class="hero-image-container relative">
+          <img 
+            src="@/public/images/herosectionhand.png" 
+            class="hero-img w-full drop-shadow-2xl"
+            alt="Payment Hand"
+          />
+          <div class="absolute inset-0 bg-cyan-400/20 blur-[120px] rounded-full -z-10"></div>
         </div>
       </div>
-    </section>
+    </main>
 
-
-
-
-
-    <!-- Témoignages Section -->
-    <section id="temoignages" class="relative py-6 px-8 overflow-hidden">
-
-
-
-
-<div>
-    <p class="text-4xl mx-auto text-center mb-14 mt-10 font-semibold">
-            Les témoignages de nos élèves.
-          </p>
-</div>
-
-
-
-
-      <!-- Background Elements -->
-      <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-b from-cyan-500/5 to-transparent"></div>
-      
-      <div class="relative max-w-7xl mx-auto ">
-        <!-- Section Header -->
-        <div class="text-center mb-20">
-        
-        </div>
-
-        <!-- Testimonials Slider -->
-        <div class="relative max-w-6xl mx-auto mb-16 ">
-          <!-- Main Testimonial -->
-          <div 
-            :class="`relative bg-slate-900 rounded-3xl p-12 transition-all duration-700 overflow-hidden`"
-            style="min-height: 400px;"
-          >
-            <!-- Quote Icon -->
-            <div class="absolute top-8 right-8 opacity-10">
-              <svg class="w-32 h-32 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
-              </svg>
-            </div>
-
-            <!-- Stars -->
-            <div class="flex gap-1 mb-8">
-              <svg 
-                v-for="i in 5" 
-                :key="i" 
-                class="w-7 h-7 text-yellow-400 fill-yellow-400" 
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-            </div>
-
-            <!-- Text -->
-            <p class="text-sm lg:text-3xl text-white leading-relaxed mb-12 font-light">
-              "{{ testimonials[activeTestimonial].text }}"
-            </p>
-
-            <!-- Author -->
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-6">
-                <div class="relative">
-                  <div class="absolute inset-0 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full blur-lg opacity-50"></div>
-                  <img 
-                    :src="testimonials[activeTestimonial].image" 
-                    :alt="testimonials[activeTestimonial].name"
-                    class="relative w-20       h-20 rounded-full border-2 border-cyan-400/50"
-                  />
-                </div>
-                <div>
-                  <h4 class=" text-sm lg:text-2xl font-bold">{{ testimonials[activeTestimonial].name }}</h4>
-                  <p class="text-cyan-300">{{ testimonials[activeTestimonial].role }}</p>
-                  <p class="text-gray-400">{{ testimonials[activeTestimonial].company }}</p>
-                </div>
-              </div>
-              
-              <!-- Results -->
-              <div class="hidden lg:block text-right">
-                <div class="text-4xl font-bold text-cyan-400 mb-2">+{{ testimonials[activeTestimonial].results }}</div>
-                <div class="text-gray-400">opportunités en 3 mois</div>
-              </div>
-            </div>
-
-            <!-- Navigation Dots -->
-            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
-              <button
-                v-for="(_, index) in testimonials"
-                :key="index"
-                @click="goToTestimonial(index)"
-                class="relative w-16 h-2 bg-gray-800 rounded-full overflow-hidden group"
-              >
-                <div 
-                  :class="`absolute inset-0 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-transform duration-500 origin-left ${
-                    index === activeTestimonial ? 'scale-x-100' : 'scale-x-0'
-                  }`"
-                ></div>
-              </button>
-            </div>
-          </div>
-
-          <!-- Navigation Buttons -->
-          <button 
-            @click="prevTestimonial"
-            class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 w-14 h-14 bg-slate-900/80 backdrop-blur-sm border border-cyan-500/30 rounded-full flex items-center justify-center hover:bg-cyan-600 hover:border-cyan-400 transition-all duration-300 group"
-          >
-            <svg class="w-6 h-6 text-gray-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-            </svg>
-          </button>
-          
-          <button 
-            @click="nextTestimonial"
-            class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 w-14 h-14 bg-slate-900/80 backdrop-blur-sm border border-cyan-500/30 rounded-full flex items-center justify-center hover:bg-cyan-600 hover:border-cyan-400 transition-all duration-300 group"
-          >
-            <svg class="w-6 h-6 text-gray-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- All Testimonials Grid -->
-        <!-- <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div v-for="(testimonial, index) in testimonials" 
-               :key="testimonial.id"
-               @click="goToTestimonial(index)"
-               :class="`group relative bg-gradient-to-br from-slate-800/30 to-slate-900/20 border ${index === activeTestimonial ? 'border-cyan-500/50' : 'border-slate-700/50'} rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:border-cyan-500/50 hover:scale-[1.02]`">
-            <div class="flex items-center gap-4 mb-4">
-              <img :src="testimonial.image" :alt="testimonial.name" class="w-12 h-12 rounded-full border-2 border-cyan-500/30">
-              <div>
-                <div class="font-bold">{{ testimonial.name }}</div>
-                <div class="text-sm text-cyan-300">{{ testimonial.role }}</div>
-              </div>
-            </div>
-            <p class="text-gray-300 text-sm line-clamp-3">"{{ testimonial.textShort }}"</p>
-            <div class="flex gap-1 mt-4">
-              <svg v-for="i in 5" :key="i" class="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 24 24">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-            </div>
-          </div>
-        </div> -->
+    <div class="stats-container flex justify-between gap-8 px-[62px] py-10">
+      <div class="stat-item opacity-0">
+        <div class="text-3xl font-bold">3800+</div>
+        <div class="text-sm text-gray-400 uppercase tracking-widest">User Active</div>
       </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section id="contact" class="relative py-6 px-4 overflow-hidden">
-      <!-- Background -->
-      <!-- <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-purple-500/10"></div>
-      <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-slate-900 to-transparent"></div> -->
-      
-      <div class="relative max-w-4xl mx-auto text-center">
-        <!-- Badge -->
-        <!-- <div class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/30 rounded-full mb-8 backdrop-blur-sm">
-          <div class="relative">
-            <div class="absolute inset-0 bg-cyan-500/20 rounded-full animate-ping"></div>
-            <div class="relative w-3 h-3 bg-cyan-400 rounded-full"></div>
-          </div>
-          <span class="text-lg text-cyan-300 font-semibold">Places limitées disponibles</span>
-        </div> -->
-
-        <!-- Headline -->
-       
-
-        <!-- Description -->
-        <p class="text-2xl text-white mb-12 max-w-2xl mx-auto">
-          Rejoignez le programme d'accompagnement LinkedIn le plus exclusif du marché. 
-          Transformez votre profil en véritable aimant à opportunités.
-        </p>
-
-        <!-- CTA Card -->
-       <div class="relative bg-slate-900 border border-cyan-500/30 rounded-3xl p-10 lg:p-14 mb-12 backdrop-blur-md">
-
-  <!-- Header / Price -->
-  <div class="text-center mb-10">
-    <!-- <div class="inline-block px-6 py-3 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-400 font-semibold mb-4">
-      Offre Premium
-    </div> -->
-    <div class="text-6xl font-extrabold text-cyan-400 mb-2">5900€</div>
-    <p class="text-gray-400">Investissement total – paiement unique</p>
-  </div>
-
-  <!-- Content -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-
-    <!-- Includes -->
-    <div class="bg-slate-900/40 rounded-2xl p-2 border border-white/10 space-y-5">
-      <h3 class="text-xl font-bold text-white mb-4">Ce que tu obtiens :</h3>
-
-      <div v-for="(item, index) in includes" :key="index" class="flex items-start gap-4">
-        <div class="hidden lg:flex flex-shrink-0 mt-1">
-          <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-          </svg>
-        </div>
-        <span class="text-gray-200 leading-relaxed">{{ item }}</span>
+      <div class="stat-item opacity-0">
+        <div class="text-3xl font-bold">230+</div>
+        <div class="text-sm text-gray-400 uppercase tracking-widest">Trusted By Company</div>
+      </div>
+      <div class="stat-item opacity-0">
+        <div class="text-3xl font-bold">$230M+</div>
+        <div class="text-sm text-gray-400 uppercase tracking-widest">Transaction</div>
       </div>
     </div>
+  </div>
 
-    <!-- CTA -->
-    <div class="flex flex-col justify-between h-full text-center lg:text-left">
+<!-- ---------------------------------------------------------- -->
+<div class=" text-white  py-16">
+  <div class="container mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center ">
 
-      <div>
-        <h3 class="text-2xl font-bold text-white mb-4">
-          Prêt à passer au niveau supérieur ?
-        </h3>
-        <p class="text-gray-400 mb-8">
-          Réserve ton appel stratégique gratuit et voyons ensemble comment transformer ton projet en machine à résultats.
+      <!-- LEFT CONTENT -->
+      <div class="space-y-8" ref="section1Left">
+        <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+          You do the business,<br />
+          we'll handle the money.
+        </h2>
+
+        <p class="text-gray-400 text-lg max-w-md">
+          With the right credit card, you can improve your financial life by building credit,
+          earning rewards and saving money. But with hundreds of credit cards on the market.
         </p>
-      </div>
 
-      <div class="text-center lg:text-left">
-        <button 
-          @click="openCalendly"
-          class="group relative w-full lg:w-auto px-14 py-6 bg-gradient-to-r from-cyan-600 to-blue-600 rounded-2xl font-bold text-sm lg:text-xl  transition-all duration-300 overflow-hidden">
-
-          <span class="relative z-10">Réserver mon appel →</span>
-          <div class="absolute inset-0 bg-gradient-to-r from-cyan-400 to-blue-400 translate-x-[-100%]  transition-transform duration-700"></div>
+        <button
+          class="bg-cyan-400 hover:bg-cyan-500 text-black font-semibold px-8 py-3 rounded-lg transition duration-300"
+        >
+          Get Started
         </button>
+      </div>
 
-        <div class="text-gray-400 text-sm mt-4">
-          Appel découverte 100% gratuit  sans engagement
+      <!-- RIGHT CONTENT -->
+      <div class="space-y-6" ref="section1Right">
+
+        <!-- FEATURE 1 -->
+        <div
+          class="feature-card flex items-start space-x-4 group hover:bg-gray-800/30 p-4 rounded-xl transition duration-300"
+        >
+          <div
+            class="w-16 h-16 bg-cyan-400/10 rounded-full flex items-center justify-center flex-shrink-0"
+          >
+            <svg class="w-8 h-8 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Rewards</h3>
+            <p class="text-gray-400">
+              The best credit cards offer some tantalizing combinations of promotions and prizes.
+            </p>
+          </div>
+        </div>
+
+        <!-- FEATURE 2 -->
+        <div
+          class="feature-card flex items-start space-x-4 group hover:bg-gray-800/30 p-4 rounded-xl transition duration-300"
+        >
+          <div
+            class="w-16 h-16 bg-cyan-400/10 rounded-full flex items-center justify-center flex-shrink-0"
+          >
+            <svg class="w-8 h-8 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-2">100% Secured</h3>
+            <p class="text-gray-400">
+              We take proactive steps to make sure your information and transactions are secure.
+            </p>
+          </div>
+        </div>
+
+        <!-- FEATURE 3 -->
+        <div
+          class="feature-card flex items-start space-x-4 group hover:bg-gray-800/30 p-4 rounded-xl transition duration-300"
+        >
+          <div
+            class="w-16 h-16 bg-cyan-400/10 rounded-full flex items-center justify-center flex-shrink-0"
+          >
+            <svg class="w-8 h-8 text-cyan-400" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M8 5a1 1 0 100 2h5.586l-1.293 1.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L13.586 5H8zM12 15a1 1 0 100-2H6.414l1.293-1.293a1 1 0 10-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L6.414 15H12z"
+              />
+            </svg>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-2">Balance Transfer</h3>
+            <p class="text-gray-400">
+              A balance transfer credit card can save you a lot of money in interest charges.
+            </p>
+          </div>
+        </div>
+
+      </div>
+      <!-- END RIGHT CONTENT -->
+
+    </div>
+    <!-- END GRID -->
+  </div>
+  <!-- END CONTAINER -->
+</div>
+<!-- END SECTION -->
+
+
+
+
+
+
+<!-- ---------------------------------------------------------- -->
+
+ <div class="min-h-screen text-white py-20 overflow-hidden">
+    <div class="container mx-auto px-6">
+
+      <!-- SECTION 1 -->
+      <div class="grid md:grid-cols-2 gap-16 items-center mb-32">
+
+        <!-- TEXTE -->
+        <div class="space-y-8 section-text">
+          <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+            Find a better card deal<br />
+            in few easy steps.
+          </h2>
+
+          <p class="text-gray-400 text-lg max-w-md">
+            Arcu tortor, purus in mattis at sed integer faucet. Aliquet quis aliquet eget mauris tortor.
+          </p>
+
+          <button class="bg-cyan-400 hover:bg-cyan-500 text-black font-semibold px-8 py-3 rounded-lg transition">
+            Get Started
+          </button>
+        </div>
+
+        <!-- MOCKUP -->
+        <div class="relative h-96 md:h-[500px] flex items-center justify-center phone-wrapper">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-80 h-80 border-2 border-cyan-400/20 rounded-full"></div>
+            <div class="absolute w-96 h-96 border-2 border-cyan-400/10 rounded-full"></div>
+          </div>
+
+          <div class="relative z-10 w-64 h-[450px] bg-gradient-to-b from-gray-800 to-gray-900 rounded-3xl border-4 border-gray-700 shadow-2xl p-4 phone-mockup">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-900 rounded-b-2xl"></div>
+
+            <div class="h-full bg-gradient-to-br from-gray-800 to-slate-900 rounded-2xl p-4">
+              <div class="flex justify-between items-center mb-4 mt-4">
+                <h3 class="text-lg font-bold">Active Analysis</h3>
+                <span class="text-cyan-400 text-sm">Details</span>
+              </div>
+
+              <div class="bg-gradient-to-br from-cyan-400/10 to-purple-500/10 rounded-xl p-4 mb-4 border border-cyan-400/20">
+                <p class="text-sm text-gray-400">Best Cards</p>
+                <p class="text-2xl font-bold">$7,000</p>
+              </div>
+
+              <svg class="w-full h-32 mb-4" viewBox="0 0 200 100">
+                <path d="M0 80 Q50 20 100 40 T200 30" stroke="rgb(34,211,238)" stroke-width="2" fill="none" />
+              </svg>
+
+              <div class="grid grid-cols-4 gap-2">
+                <div class="aspect-square bg-white rounded-lg"></div>
+                <div class="aspect-square bg-cyan-400 rounded-lg"></div>
+                <div class="aspect-square bg-white rounded-lg"></div>
+                <div class="aspect-square bg-white rounded-lg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold mb-12 testimonials-title">
+          What people are<br />saying about us
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <div
+            v-for="(t, i) in testimonials"
+            :key="i"
+            class="testimonial-card bg-gradient-to-br from-gray-800/50 to-gray-900/50 rounded-2xl p-8 border border-gray-700/50 backdrop-blur-sm"
+          >
+            <p class="text-gray-300 mb-6">{{ t.text }}</p>
+            <div class="flex items-center gap-3">
+              <img :src="t.img" class="w-12 h-12 rounded-full object-cover" />
+              <div>
+                <h4 class="font-semibold">{{ t.name }}</h4>
+                <p class="text-sm text-gray-400">{{ t.role }}</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
     </div>
-
   </div>
-</div>
 
 
-        <!-- Guarantee -->
-        <!-- <div class="inline-flex items-center gap-4 px-6 py-4 bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/30 rounded-full backdrop-blur-sm">
-          <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-          <span class="text-emerald-300">Garantie satisfait ou remboursé sous 14 jours</span>
-        </div> -->
+<!-- ---------------------------------------------------------------- -->
+
+
+<div class=" text-white">
+    <!-- CTA Section -->
+    <div class="container mx-auto px-6 py-20">
+      <div class="bg-gradient-to-br from-gray-800/80 to-gray-900/80 rounded-3xl p-12 md:p-16 backdrop-blur-sm border border-gray-700/50">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              Let's try our service now!
+            </h2>
+            <p class="text-gray-400 text-lg">
+              Everything you need to accept card payments and grow your business anywhere on the planet.
+            </p>
+          </div>
+          
+          <button class="bg-cyan-400 hover:bg-cyan-500 text-black font-semibold px-8 py-4 rounded-lg transition duration-300 whitespace-nowrap">
+            Get Started
+          </button>
+        </div>
       </div>
-    </section>
+    </div>
 
     <!-- Footer -->
- <footer class="relative bg-slate-900 border-t border-cyan-500/20 py-10 px-6 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-10">
+    <footer class="border-t border-gray-800  bg-gradient-to-br from-gray-800/80 to-gray-900/80">
+      <div class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+          <!-- Brand Column -->
+          <div class="col-span-2 md:col-span-1">
+            <div class="flex items-center space-x-2 mb-4">
+              <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center">
+                <span class="text-white font-bold text-xl">H</span>
+              </div>
+              <span class="text-2xl font-bold">PayFlow</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              A new way to make the payments easy, reliable and secure.
+            </p>
+          </div>
 
-    <!-- Brand -->
-    <div class="space-y-4">
-      <div class="text-3xl font-extrabold tracking-wide">
-        <span class="text-cyan-400">Linked</span><span class="text-white">Influence</span>
+          <!-- Useful Links -->
+          <div>
+            <h3 class="font-semibold text-white mb-4">Useful Links</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Content
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  How it Works
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Create
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Explore
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Terms & Services
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Community -->
+          <div>
+            <h3 class="font-semibold text-white mb-4">Community</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Help Center
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Partners
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Suggestions
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Blog
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Newsletters
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Partner -->
+          <div>
+            <h3 class="font-semibold text-white mb-4">Partner</h3>
+            <ul class="space-y-3">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Our Partner
+                </a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-cyan-400 transition text-sm">
+                  Become a Partner
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="pt-8 border-t border-gray-800">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <!-- Copyright -->
+            <p class="text-gray-400 text-sm">
+              Copyright © 2026PayFlow. All Rights Reserved.
+            </p>
+
+            <!-- Social Media Icons -->
+            <div class="flex items-center space-x-6">
+              <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+              </a>
+
+              <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                </svg>
+              </a>
+
+              <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
+                </svg>
+              </a>
+
+              <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                </svg>
+              </a>
+
+              <a href="#" class="text-gray-400 hover:text-cyan-400 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-        Transforme ton audience LinkedIn en clients premium grâce à une stratégie qui convertit.
-      </p>
-    </div>
-
-    <!-- Navigation -->
-    <div class="space-y-3">
-      <h4 class="text-white font-semibold tracking-wide">Informations</h4>
-      <a href="#" class="block text-gray-400 hover:text-cyan-300 transition">Mentions légales</a>
-      <a href="#" class="block text-gray-400 hover:text-cyan-300 transition">CGV</a>
-      <a href="#" class="block text-gray-400 hover:text-cyan-300 transition">Confidentialité</a>
-    </div>
-
-    <!-- CTA / Message -->
-    <div class="space-y-3">
-      <h4 class="text-white font-semibold tracking-wide">Passe à l’action</h4>
-      <p class="text-gray-400 text-sm">
-        Rejoins les créateurs qui transforment leur visibilité en revenus.
-      </p>
-      <button class="px-5 py-2 rounded-xl border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/10 hover:border-cyan-400 transition">
-        Découvrir le programme
-      </button>
-    </div>
-
-    <!-- Social -->
-    <div class="flex lg:justify-end gap-4 items-start">
-
-      <a href="#" class="group w-11 h-11 rounded-xl bg-slate-800/50 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-500/10 hover:border-cyan-400 transition">
-        <svg class="w-5 h-5 text-gray-400 group-hover:text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M8.29 20.251c7.547 0 11.675-6.253..." />
-        </svg>
-      </a>
-
-      <a href="#" class="group w-11 h-11 rounded-xl bg-slate-800/50 border border-cyan-500/20 flex items-center justify-center hover:bg-cyan-500/10 hover:border-cyan-400 transition">
-        <svg class="w-5 h-5 text-gray-400 group-hover:text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M20.447 20.452h-3.554..." />
-        </svg>
-      </a>
-
-    </div>
+    </footer>
   </div>
 
-  <!-- Bottom bar -->
-  <div class="mt-10 pt-6 border-t border-cyan-500/10 text-center text-gray-500 text-sm">
-    © 2026 LinkedInfluence . Tous droits réservés.
-  </div>
-</footer>
 
 
-  </div>
+
+
+
+
+
+
+ </div>
+
+
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { onMounted } from 'vue';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
-// Navigation
-const scrollToSection = (sectionId) => {
-  const element = document.getElementById(sectionId)
-  if (element) {
-    element.scrollIntoView({ behavior: 'smooth' })
+onMounted(() => {
+  const tl = gsap.timeline({
+    defaults: { ease: "cubic-bezier(0.25, 0.1, 0.25, 1)", duration: 1.2 }
+  });
+
+  // 1. Entrée de la Navigation (Slide down + Fade)
+  tl.to(".nav-container", {
+    opacity: 1,
+    y: 0,
+    startAt: { y: -20 },
+    duration: 0.8
+  });
+
+  // 2. Révélation du Titre (Effet de masque / Stagger)
+  // On anime les spans internes pour un effet de "montée" depuis le bas
+  tl.from(".hero-title span span", {
+    y: 100,
+    rotate: 5,
+    stagger: 0.15,
+  }, "-=0.6");
+
+  // 3. Éléments de texte et bouton (Fade-in + Move up)
+  tl.from(".hero-reveal", {
+    opacity: 0,
+    y: 40,
+    stagger: 0.2,
+  }, "-=0.8");
+
+  // 4. Image de droite (Scale + Subtil Floating)
+  tl.from(".hero-img", {
+    opacity: 0,
+    scale: 0.8,
+    x: 50,
+    duration: 1.5,
+  }, "-=1.2");
+
+  // 5. Statistiques (Entrée progressive)
+  tl.to(".stat-item", {
+    opacity: 1,
+    y: 0,
+    startAt: { y: 30 },
+    stagger: 0.2,
+    duration: 0.8
+  }, "-=0.5");
+
+  // 6. Animation de flottement continue pour l'image (Micro-interaction)
+  gsap.to(".hero-img", {
+    y: 20,
+    duration: 2.5,
+    repeat: -1,
+    yoyo: true,
+    ease: "sine.inOut"
+  });
+
+  // 7. Micro-parallax sur l'image au scroll (Optionnel)
+  gsap.to(".hero-image-container", {
+    scrollTrigger: {
+      trigger: ".hero-image-container",
+      start: "top center",
+      end: "bottom top",
+      scrub: true
+    },
+    y: -50,
+    scale: 1.05
+  });
+});
+
+
+
+// Références pour les éléments DOM
+const section1Left = ref(null)
+const section1Right = ref(null)
+const heading = ref(null)
+const headingHighlight = ref(null)
+const paragraph = ref(null)
+const button = ref(null)
+const feature1 = ref(null)
+const feature2 = ref(null)
+const feature3 = ref(null)
+
+onMounted(() => {
+  // Vérifier si nous sommes côté client
+  if (typeof window !== 'undefined') {
+    // Importer GSAP et ScrollTrigger dynamiquement
+    import('gsap').then((gsapModule) => {
+      const gsap = gsapModule.default || gsapModule.gsap
+      
+      // Importer ScrollTrigger
+      import('gsap/ScrollTrigger').then((ScrollTriggerModule) => {
+        const ScrollTrigger = ScrollTriggerModule.ScrollTrigger || ScrollTriggerModule.default
+        
+        // Enregistrer le plugin ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger)
+        
+        // Animation pour la section gauche
+        if (section1Left.value) {
+          gsap.fromTo(section1Left.value,
+            {
+              opacity: 0,
+              x: -50
+            },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: section1Left.value,
+                start: "top 50%",
+                end: "bottom 20%",
+                makers:"true",
+                toggleActions: "play none none reverse"
+              }
+            }
+          )
+        }
+        
+        // Animation pour la section droite
+        if (section1Right.value) {
+          gsap.fromTo(section1Right.value,
+            {
+              opacity: 0,
+              x: 50
+            },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: section1Right.value,
+                start: "top 50%",
+                end: "bottom 20%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          )
+        }
+        
+        // Animation pour le titre (séparé en deux parties)
+        if (heading.value && headingHighlight.value) {
+          gsap.fromTo(heading.value,
+            {
+              opacity: 0,
+              y: 30
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              delay: 0.2,
+              ease: "back.out(1.7)",
+              scrollTrigger: {
+                trigger: heading.value,
+                start: "top 90%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          )
+          
+          gsap.fromTo(headingHighlight.value,
+            {
+              opacity: 0,
+              scale: 0.8
+            },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.8,
+              delay: 0.4,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: headingHighlight.value,
+                start: "top 90%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          )
+        }
+        
+        // Animation pour le paragraphe
+        if (paragraph.value) {
+          gsap.fromTo(paragraph.value,
+            {
+              opacity: 0,
+              y: 20
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.8,
+              delay: 0.6,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: paragraph.value,
+                start: "top 90%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          )
+        }
+        
+        // Animation pour le bouton
+        if (button.value) {
+          gsap.fromTo(button.value,
+            {
+              opacity: 0,
+              scale: 0.8
+            },
+            {
+              opacity: 1,
+              scale: 1,
+              duration: 0.6,
+              delay: 0.8,
+              ease: "elastic.out(1, 0.5)",
+              scrollTrigger: {
+                trigger: button.value,
+                start: "top 90%",
+                toggleActions: "play none none reverse"
+              }
+            }
+          )
+        }
+        
+        // Animation séquentielle pour les cartes de fonctionnalités
+        const features = [feature1.value, feature2.value, feature3.value]
+        
+        features.forEach((feature, index) => {
+          if (feature) {
+            gsap.fromTo(feature,
+              {
+                opacity: 0,
+                y: 40,
+                scale: 0.9
+              },
+              {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.7,
+                delay: index * 0.2,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: feature,
+                  start: "top 85%",
+                  toggleActions: "play none none reverse"
+                }
+              }
+            )
+          }
+        })
+        
+        // Animation subtile au scroll pour les cartes
+        features.forEach((feature) => {
+          if (feature) {
+            gsap.to(feature, {
+              y: -10,
+              scrollTrigger: {
+                trigger: feature,
+                start: "top 100%",
+                end: "bottom top",
+                scrub: 1
+              }
+            })
+          }
+        })
+        
+        // Animation au hover pour les icônes des cartes
+        features.forEach((feature) => {
+          if (feature) {
+            const icon = feature.querySelector('div:first-child')
+            if (icon) {
+              feature.addEventListener('mouseenter', () => {
+                gsap.to(icon, {
+                  rotation: 360,
+                  duration: 0.6,
+                  ease: "back.out(1.7)"
+                })
+              })
+              
+              feature.addEventListener('mouseleave', () => {
+                gsap.to(icon, {
+                  rotation: 0,
+                  duration: 0.4,
+                  ease: "power2.out"
+                })
+              })
+            }
+          }
+        })
+      })
+    })
   }
-}
+})
 
-// Programme Section
-const activeModule = ref(null)
-const modules = {
-  1: {
-    id: 1,
-    title: "Fondations solides",
-    description: "Nous reconstruisons votre profil LinkedIn de A à Z pour qu'il convertisse chaque visiteur en opportunité.",
-    details: [
-      { title: "Audit approfondi", text: "Analyse complète de votre profil actuel" },
-      { title: "Positionnement expert", text: "Définition de votre niche et message unique" },
-      { title: "Copywriting premium", text: "Rédaction de chaque section pour convaincre" },
-      { title: "Visuel professionnel", text: "Photo de profil et bannière optimisées" }
-    ]
-  },
-  2: {
-    id: 2,
-    title: "Content stratégique",
-    description: "Apprenez à créer du contenu qui positionne comme expert et attire votre audience idéale.",
-    details: [
-      { title: "Calendrier éditorial", text: "Planification stratégique sur 3 mois" },
-      { title: "Formats performants", text: "Posts, articles, vidéos, carrousels" },
-      { title: "Storytelling d'impact", text: "Techniques narratives avancées" },
-      { title: "Optimisation SEO", text: "Keywords et hashtags stratégiques" }
-    ]
-  },
-  3: {
-    id: 3,
-    title: "Génération clients",
-    description: "Transformez votre réseau en pipeline constant de prospects qualifiés prêts à travailler avec vous.",
-    details: [
-      { title: "Stratégie networking", text: "Approche ciblée et authentique" },
-      { title: "Messaging efficace", text: "Scripts pour conversations convertissantes" },
-      { title: "Automatisation intelligente", text: "Outils pour scaler sans spam" },
-      { title: "Funnel LinkedIn", text: "Processus complet de génération de leads" }
-    ]
-  }
-}
 
-const showModuleDetails = (moduleId) => {
-  activeModule.value = modules[moduleId]
-}
-
-// Résultats Section
-const activeResult = ref(0)
-const beforeAfterResults = [
-  {
-    title: "Visites profil",
-    before: "50/mois",
-    after: "1.5k/mois",
-    percentage: "100%",
-    gradient: "bg-gradient-to-r from-cyan-500 to-blue-500",
-    iconBg: "bg-cyan-500/20",
-    iconColor: "text-cyan-400",
-    iconPath: "M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-  },
-  {
-    title: "Opportunités",
-    before: "1-2/mois",
-    after: "15+/mois",
-    percentage: "100%",
-    gradient: "bg-gradient-to-r from-blue-500 to-purple-500",
-    iconBg: "bg-blue-500/20",
-    iconColor: "text-blue-400",
-    iconPath: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-  },
-  {
-    title: "Engagement",
-    before: "2%",
-    after: "12%",
-    percentage: "100%",
-    gradient: "bg-gradient-to-r from-purple-500 to-pink-500",
-    iconBg: "bg-purple-500/20",
-    iconColor: "text-purple-400",
-    iconPath: "M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"
-  }
-]
-
-// Témoignages Section
-const activeTestimonial = ref(0)
 const testimonials = [
   {
-    id: 1,
-    name: "Marie Dubois",
-    role: "CEO Tech Startup",
-    company: "Innovatech",
-    image: "https://i.pravatar.cc/150?img=33",
-    text: "En 3 mois, mon LinkedIn est passé de quasi-invisible à une véritable machine à opportunités. J'ai signé 3 contrats majeurs grâce aux leads générés. L'investissement a été rentabilisé en 30 jours.",
-    textShort: "Mon LinkedIn est passé de quasi-invisible à une véritable machine à opportunités...",
-    results: "12",
-    gradient: "from-cyan-600/20 to-blue-600/20"
+    name: 'Herman Jensen',
+    role: 'Founder',
+    text: 'Money is only a tool. It will take you wherever you wish.',
+    img: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f'
   },
   {
-    id: 2,
-    name: "Thomas Leroy",
-    role: "Consultant Senior",
-    company: "Strategy Partners",
-    image: "https://i.pravatar.cc/150?img=45",
-    text: "Je pensais bien maîtriser LinkedIn, mais ce programme m'a ouvert les yeux. Ma visibilité a été multipliée par 5 et je reçois maintenant des demandes de la part des entreprises que je cible activement.",
-    textShort: "Ma visibilité multipliée par 5 et des demandes des entreprises que je cible...",
-    results: "8",
-    gradient: "from-blue-600/20 to-purple-600/20"
+    name: 'Steve Mark',
+    role: 'Founder',
+    text: 'Money makes your life easier.',
+    img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d'
   },
   {
-    id: 3,
-    name: "Sophie Martin",
-    role: "Directrice Marketing",
-    company: "Global Brand",
-    image: "https://i.pravatar.cc/150?img=28",
-    text: "La transformation a été radicale. Non seulement j'ai développé mon business, mais j'ai aussi renforcé ma crédibilité d'expert. Aujourd'hui, on me sollicite pour des conférences et des partenariats prestigieux.",
-    textShort: "Transformation radicale, crédibilité d'expert renforcée, sollicitations pour conférences...",
-    results: "15",
-    gradient: "from-purple-600/20 to-pink-600/20"
+    name: 'Kenn Gallagher',
+    role: 'Founder',
+    text: 'People in finance are usually the richest.',
+    img: 'https://images.unsplash.com/photo-1548637724-cbc39e0c8d3b'
   }
 ]
 
-const isOpen = ref(false)
-const nextTestimonial = () => {
-  activeTestimonial.value = (activeTestimonial.value + 1) % testimonials.length
-}
-
-const prevTestimonial = () => {
-  activeTestimonial.value = (activeTestimonial.value - 1 + testimonials.length) % testimonials.length
-}
-
-const goToTestimonial = (index) => {
-  activeTestimonial.value = index
-}
-
-// CTA Section
-const includes = [
-  "semaines d'accompagnement",
-  "6 sessions coaching 1:1",
-  "Audit complet de votre profil",
-  "Accès à la communauté privée",
-  "Ressources exclusives",
-  "Support illimité par email"
-]
-
-const openCalendly = () => {
-  window.open('https://calendly.com', '_blank')
-}
-
-// GSAP Animations
 onMounted(() => {
-  // Animate sections on scroll
-  gsap.utils.toArray('section').forEach((section, i) => {
-    gsap.from(section, {
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 80%',
-        end: 'bottom 20%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 50,
-      opacity: 0,
-      duration: 1,
-      delay: i * 0.1
-    })
+  gsap.from('.section-text', {
+    scrollTrigger: { trigger: '.section-text', start: 'top 80%' },
+    opacity: 0,
+    y: 60,
+    duration: 1,
+    ease: 'power3.out'
   })
 
-  // Animate cards
-  gsap.utils.toArray('.group').forEach((card, i) => {
-    gsap.from(card, {
-      scrollTrigger: {
-        trigger: card,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      delay: i * 0.1
-    })
+  gsap.from('.phone-mockup', {
+    scrollTrigger: { trigger: '.phone-wrapper', start: 'top 80%' },
+    opacity: 0,
+    y: 100,
+    scale: 0.95,
+    duration: 1.2,
+    ease: 'power3.out'
   })
 
-  // Animate numbers
-  gsap.utils.toArray('.text-5xl.font-bold').forEach((num) => {
-    gsap.from(num, {
-      scrollTrigger: {
-        trigger: num,
-        start: 'top 90%',
-        toggleActions: 'play none none reverse'
-      },
-      textContent: 0,
-      duration: 2,
-      ease: 'power2.out',
-      snap: { textContent: 1 }
-    })
+  gsap.from('.testimonials-title', {
+    scrollTrigger: { trigger: '.testimonials-title', start: 'top 85%' },
+    opacity: 0,
+    y: 50,
+    duration: 1
   })
 
-  // Floating cursor effect
-  const cursor = document.createElement('div')
-  cursor.className = 'fixed w-8 h-8 border-2 border-cyan-400/30 rounded-full pointer-events-none z-50 mix-blend-difference'
-  document.body.appendChild(cursor)
-
-  document.addEventListener('mousemove', (e) => {
-    gsap.to(cursor, {
-      x: e.clientX - 16,
-      y: e.clientY - 16,
-      duration: 0.3,
-      ease: 'power2.out'
-    })
-  })
-
-  // Remove cursor on unmount
-  onUnmounted(() => {
-    cursor.remove()
+  gsap.from('.testimonial-card', {
+    scrollTrigger: { trigger: '.testimonial-card', start: 'top 85%' },
+    opacity: 0,
+    y: 40,
+    stagger: 0.2,
+    duration: 0.8
   })
 })
 
-onUnmounted(() => {
-  ScrollTrigger.getAll().forEach(trigger => trigger.kill())
-})
+
+
+const menuOpen = ref(false)
+
+const closeMenu = () => {
+  menuOpen.value = false
+}
+
+
+
+
+
+
+
+
+
 </script>
 
 <style scoped>
 @keyframes float {
   0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  25% {
-    transform: translateY(-20px) translateX(10px);
+    transform: translateY(0px);
   }
   50% {
-    transform: translateY(-10px) translateX(-10px);
-  }
-  75% {
-    transform: translateY(-15px) translateX(5px);
-  }
-}
-
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes pulse-slow-delayed {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.1);
+    transform: translateY(-20px);
   }
 }
 
 .animate-float {
-  animation: float 20s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite;
+}
+.feature-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
-.animate-pulse-slow {
-  animation: pulse-slow 8s ease-in-out infinite;
+/* Animation de pulsation subtile pour le bouton */
+@keyframes pulse-subtle {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(34, 211, 238, 0.1);
+  }
 }
 
-.animate-pulse-slow-delayed {
-  animation: pulse-slow-delayed 12s ease-in-out infinite;
-  animation-delay: 2s;
+button {
+  animation: pulse-subtle 3s infinite;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
 
-::-webkit-scrollbar-track {
-  background: #0f172a;
-}
 
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #06b6d4, #3b82f6);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #0891b2, #2563eb);
-}
-
-/* Line clamp utility */
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Selection color */
-::selection {
-  background: rgba(6, 182, 212, 0.3);
-  color: white;
-}
-
-/* Glass effect */
-.glass-effect {
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
 </style>
